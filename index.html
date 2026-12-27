@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nến Việt – Biểu đồ miễn phí</title>
+<style>
+:root{--bg:#14171c;--pan:#1c2027;--line:#2f353f;--tx:#e9e4d8;--mut:#9a9da3;--ac:#e2a63b;--up:#3fb68b;--dn:#e0605a}
+body.light{--bg:#fbf8f1;--pan:#f1ece0;--line:#d8d0bf;--tx:#26231c;--mut:#6d675a;--ac:#a86b00;--up:#13805a;--dn:#c23a34}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:0}
+button{cursor:pointer}button:hover{border-color:var(--ac)}button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+header,#tools{display:flex;gap:6px;padding:7px 10px;background:var(--pan);border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+header b{color:var(--ac);font-size:16px;margin-right:6px}.sp{flex:1}
+#main{flex:1;display:flex;min-height:0}#wrap{flex:1;position:relative;min-width:0}
+#chart,#ov{position:absolute;inset:0}#ov{pointer-events:none;z-index:5}#ov.draw{pointer-events:auto;cursor:crosshair;touch-action:none}
+#leg{position:absolute;left:10px;top:8px;z-index:6;pointer-events:none;font-variant-numeric:tabular-nums;line-height:1.5;text-shadow:0 0 4px var(--bg)}
+#pos{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;z-index:6}
+#pos>*{position:absolute;pointer-events:auto;touch-action:none}#pos [data-h=t],#pos [data-h=s],#pos [data-h=e]{height:16px;cursor:ns-resize}#pos [data-h=w]{width:12px;cursor:ew-resize}
+#pos [data-h=m],#pos [data-h=x]{width:24px;height:24px;padding:0;line-height:22px;text-align:center;background:var(--pan);border:1px solid var(--tx);border-radius:6px;cursor:move;user-select:none}#pos [data-h=x]{cursor:pointer}
+.seg{display:flex;margin-bottom:8px}.seg button{flex:1;font-weight:600}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+.seg .on.b{background:var(--up);border-color:var(--up);color:#fff}.seg .on.s{background:var(--dn);border-color:var(--dn);color:#fff}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}#tabs button{font-weight:600}
+.dau{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.dau h2{margin:0;font-size:18px}
+.g2,.g3{display:grid;gap:6px;margin-bottom:8px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1.5fr 1fr 1fr}
+#qt{grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}#kc select{width:100%;font-size:17px;border-width:2px;border-radius:10px;padding:8px 10px;margin-top:4px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}.in input{width:100%}.kv small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+#kc .g2 button,#kc .g3 button{border-width:2px;border-radius:10px;padding:9px 4px;font-weight:600}#kc .on.b{background:var(--up);border-color:var(--up);color:#fff}#kc .on.s{background:var(--dn);border-color:var(--dn);color:#fff}
+#kc .f label{color:var(--tx);font-size:14px;font-weight:600;margin-top:12px}#kc .f label span{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+#kc .f .in{display:flex;gap:6px;margin-top:4px}#kc .f .in input{flex:1;font-size:17px;border-width:2px;border-radius:10px;padding:8px 10px}#kc .f .in button{font-size:12px}
+.out .kv{border-top:1px solid var(--line);padding:8px 0;align-items:baseline}.out .kv b{font-size:17px;text-align:right}.out{margin-top:12px}
+#c5{border-color:var(--up)}#c4{border-color:var(--dn)}
+.big{background:var(--bg);border-radius:8px;padding:10px;margin:8px 0}.big b{display:block;font-size:20px;color:var(--tx);font-variant-numeric:tabular-nums}
+.bar{display:flex;height:8px;gap:2px;margin:8px 0}.bar i{border-radius:3px;min-width:4px}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:14px;color:var(--tx);font-variant-numeric:tabular-nums}
+#cd{position:absolute;right:0;z-index:6;pointer-events:none;color:#fff;font-size:12px;text-align:center;padding:2px 0;border-radius:0 0 3px 3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#msg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:7;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px 18px;max-width:85%;text-align:center}
+aside{width:320px;background:var(--pan);border-left:1px solid var(--line);overflow:auto;padding:10px}
+aside h2{font-size:14px;margin:14px 0 8px;color:var(--ac)}aside h2:first-child{margin-top:0}
+.row{display:flex;gap:6px;margin-bottom:6px}.row>*{flex:1}.row>button.x{flex:0 0 auto}
+.wl{display:flex;align-items:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.wl button{border:0;background:none;padding:8px 5px;text-align:left}.wl .n{flex:1;display:flex;justify-content:space-between;gap:6px}.wl.cur{background:var(--bg)}
+label{display:block;color:var(--mut);font-size:12px}label input{width:100%;color:var(--tx);font-size:14px}
+#res{line-height:1.7}.mut{color:var(--mut);font-size:12px}.up{color:var(--up)}.dn{color:var(--dn)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ac);color:#14171c;padding:10px 16px;border-radius:8px;z-index:20;max-width:90%}
+@media(max-width:760px){header,#tools{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0}header>*,#tools>*{flex-shrink:0}#tfs,#inds{flex-wrap:nowrap!important}button{white-space:nowrap}#leg{font-size:12px}.sp{display:none}#main{flex-direction:column}#wrap{flex:none;height:62vh}aside{width:auto;border-left:0;border-top:1px solid var(--line);flex:1}body.full aside{display:none}body.full #wrap{flex:1;height:auto}}
+body.full aside{display:none}
+.mt{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}.mt.sig{border-color:var(--ac);border-width:2px}
+.mt>button{width:100%;border:0;border-radius:0;background:var(--bg);display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;padding:10px;min-height:44px}.mt>button small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.mt>div{padding:4px 10px 10px}.bd{font-weight:700;white-space:nowrap}.ck{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}.ck small{display:block;color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.mt .kv{border-bottom:1px solid var(--line)}.mt .kv small{display:block;color:var(--mut);font-size:12px;font-weight:400}.mt .kv b{text-align:right}.mt h3{font-size:13px;margin:12px 0 2px;color:var(--ac)}.now{background:var(--bg);border-radius:8px;padding:10px;margin-bottom:10px}.now b{display:block;font-size:17px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+</style></head><body>
+<header><b>Nến Việt <small class="mut">1.5</small></b>
+<select id="src" aria-label="Nguồn dữ liệu"><option value="crypto">Crypto (Binance)</option><option value="vn">Cổ phiếu VN</option><option value="csv">File CSV đã nhập</option></select>
+<form id="sf" style="display:flex;gap:6px"><input id="sym" size="11" aria-label="Mã" placeholder="BTCUSDT" autocomplete="off"><button>Xem</button></form>
+<span id="tfs" style="display:flex;gap:4px;flex-wrap:wrap"></span><span class="sp"></span>
+<button id="csvb">Nhập CSV</button><input type="file" id="csv" accept=".csv,.txt" hidden>
+<button id="shot">Lưu ảnh</button><button id="theme">Sáng/Tối</button><button id="full">Ẩn/hiện bảng</button></header>
+<div id="tools"><span class="mut">Chỉ báo</span><span id="inds" style="display:flex;gap:4px;flex-wrap:wrap"></span>
+<span class="mut">Vẽ</span><button data-d="h">Ngang</button><button data-d="t">Xu hướng</button><button data-d="f">Fibonacci</button><button data-d="r">Thước đo</button><span class="mut">Lệnh</span><button data-p="1" class="up">▲ Mua</button><button data-p="-1" class="dn">▼ Bán</button><button id="undo">Xóa nét cuối</button><button id="clr">Xóa hết</button></div>
+<div id="main"><div id="wrap"><div id="chart"></div><canvas id="ov"></canvas><div id="leg"></div><div id="pos" hidden><div data-h="t"></div><div data-h="s"></div><div data-h="e"></div><div data-h="w"></div><div data-h="m" title="Kéo để dời cả lệnh">✥</div><button data-h="x" aria-label="Bỏ lệnh">×</button></div><div id="cd" hidden title="Thời gian còn lại của nến"></div><div id="msg" hidden></div></div>
+<aside><div id="tabs"><button data-s="kd">Cách đánh</button><button data-s="kc">Bảng tính</button><button data-s="kw">Theo dõi</button></div>
+<div id="kd"><div class="now" id="mN" aria-live="polite"></div><div id="mL"></div><div class="two f"><div><label for="mC">Vốn crypto ($)</label><div class="in"><input id="mC" inputmode="decimal" autocomplete="off"></div></div><div><label for="mS">Vốn cổ phiếu (đ)</label><div class="in"><input id="mS" inputmode="decimal" autocomplete="off"></div></div></div>
+<h2>Tín hiệu trong danh sách theo dõi</h2><div id="mW"></div><div class="row" style="margin-top:8px"><button id="mB">Dò lại ngay</button><button id="mA">Bật thông báo</button></div><div class="mut" id="mT"></div></div>
+<div id="kc"><div class="g3" id="qt"><button data-t="stock">Cổ phiếu</button><button data-t="fx">Forex</button><button data-t="crypto">Crypto</button></div>
+<div id="tstock" class="f"><div class="mut" style="margin-bottom:8px">Bảng này để tự đặt giá. Cách OBV đã chốt nằm ở mục Cách đánh.</div><div class="dau"><h2>Tính cổ phiếu <span id="sN"></span></h2><button id="sX">Xoá số</button></div><div><label for="sE">Giá mua<span>Giá bạn định đặt mua</span></label><div class="in"><input id="sE" inputmode="decimal" autocomplete="off" ><button data-pk="e">Lấy trên chart</button></div></div><div><label for="sS">Cắt lỗ<span>Thường đặt dưới đáy gần nhất</span></label><div class="in"><input id="sS" inputmode="decimal" autocomplete="off" ><button data-pk="m">Lấy trên chart</button></div></div><div><label for="sT">Chốt hết<span>Để trống thì tự lấy 2R</span></label><div class="in"><input id="sT" inputmode="decimal" autocomplete="off" placeholder="Tự tính"><button data-pk="t">Lấy trên chart</button></div></div><div><label for="sC">Vốn (đồng)<span>Gõ 100.000.000 hoặc 100tr</span></label><div class="in"><input id="sC" inputmode="decimal" autocomplete="off" ></div></div><div class="two"><div><label for="sR">Chịu mất (%)<span>Trên vốn, mỗi lệnh</span></label><div class="in"><input id="sR" inputmode="decimal" autocomplete="off" ></div></div><div><label for="sF">Phí mỗi chiều (%)<span>Xem ở công ty CK</span></label><div class="in"><input id="sF" inputmode="decimal" autocomplete="off" ></div></div></div><div id="sK" class="out" aria-live="polite"></div></div>
+<div id="tfx" class="f"><div class="dau"><h2>Tính forex</h2><button id="fX">Xoá số</button></div><label for="fP">Cặp tiền</label><select id="fP"><option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option><option value="AUDUSD">AUD/USD</option><option value="NZDUSD">NZD/USD</option><option value="USDJPY">USD/JPY</option><option value="USDCHF">USD/CHF</option><option value="USDCAD">USD/CAD</option><option value="EURJPY">EUR/JPY</option><option value="GBPJPY">GBP/JPY</option><option value="XAUUSD">XAU/USD (vàng)</option></select><div class="g2" style="margin-top:10px"><button class="b" data-f="1">Mua</button><button class="s" data-f="-1">Bán</button></div><div><label for="fE">Giá vào<span>Gõ theo giá trên sàn của bạn</span></label><div class="in"><input id="fE" inputmode="decimal" autocomplete="off" ></div></div><div><label for="fS">Cắt lỗ<span>Mua thì thấp hơn, bán thì cao hơn giá vào</span></label><div class="in"><input id="fS" inputmode="decimal" autocomplete="off" ></div></div><div id="fZ"><div><label for="fJ">Giá USD/JPY<span>Cần để đổi lãi lỗ ra đô</span></label><div class="in"><input id="fJ" inputmode="decimal" autocomplete="off" ></div></div></div><div class="two"><div><label for="fR">Chịu mất ($)<span>Tối đa mỗi lệnh</span></label><div class="in"><input id="fR" inputmode="decimal" autocomplete="off" ></div></div><div><label for="fC">Spread (pip)<span>Chênh mua bán</span></label><div class="in"><input id="fC" inputmode="decimal" autocomplete="off" ></div></div></div><div id="fK" class="out" aria-live="polite"></div></div>
+<div id="tcrypto"><div class="dau"><h2>Tính crypto</h2><button id="qx">Xoá số</button></div>
+<div class="g3"><button data-m="fvg">Model có FVG</button><button data-m="ote">OTE</button><button data-m="free">Tự kéo</button></div>
+<div id="ict" class="f"><div class="g2" id="qh"><button class="b" data-q="1">Mua</button><button class="s" data-q="-1">Bán</button></div><div class="mut" id="qc"></div>
+<label for="qe"><b id="qe1"></b><span id="qe2"></span></label><div class="in"><input id="qe" inputmode="decimal" autocomplete="off"><button data-pk="e">Lấy trên chart</button></div><label for="qm"><b id="qm1"></b><span id="qm2"></span></label><div class="in"><input id="qm" inputmode="decimal" autocomplete="off"><button data-pk="m">Lấy trên chart</button></div><label for="qa"><b id="qa1"></b><span id="qa2"></span></label><div class="in"><input id="qa" inputmode="decimal" autocomplete="off"><button id="qr">Tự lấy</button></div><label for="qd"><b id="qd1"></b><span id="qd2"></span></label><div class="in"><input id="qd" inputmode="decimal" autocomplete="off"></div><div id="qk" class="out" aria-live="polite"></div></div>
+<div id="free"><div class="seg"><button class="b" data-p="1">▲ Mua</button><button class="s" data-p="-1">▼ Bán</button></div><form id="calc">
+<label>Chốt lời<input id="c5" inputmode="decimal" autocomplete="off"></label><label>Giá vào<input id="c3" inputmode="decimal" autocomplete="off"></label><label>Cắt lỗ<input id="c4" inputmode="decimal" autocomplete="off"></label>
+<div class="row" style="margin-top:8px"><label><span id="cu">Vốn</span><input id="c1" inputmode="decimal" autocomplete="off"></label><label>Rủi ro (%)<input id="c2" inputmode="decimal" autocomplete="off"></label></div></form><div id="res" class="mut"></div>
+</div></div></div>
+<div id="kw"><h2>Danh sách theo dõi</h2><div id="wl"></div><button id="add" style="width:100%;margin-top:6px">+ Thêm mã đang xem</button>
+<h2>Cảnh báo giá</h2><form id="af" class="row"><input id="ap" inputmode="decimal" placeholder="Giá báo" aria-label="Giá báo"><button>Đặt</button></form><div id="al"></div><div class="mut">Chỉ hoạt động khi trang đang mở. Kiểm tra mã trong danh sách theo dõi và mã đang xem.</div>
+
+</div>
+<p class="mut">Công cụ xem biểu đồ, không phải lời khuyên đầu tư. Biểu đồ dùng thư viện mã nguồn mở Lightweight Charts™ của TradingView (Apache 2.0). Phần mềm này độc lập, không thuộc TradingView.</p></aside></div>
+<div id="toast" role="status" hidden></div>
+<script src="lib.js"></script>
+<script src="app.js"></script></body></html>
